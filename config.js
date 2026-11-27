@@ -1,7 +1,7 @@
 // Fyll i uppgifterna från Supabase-projektets Project Settings → API.
 window.IGELKOTT_CONFIG = {
-  SUPABASE_URL: "DIN_SUPABASE_PROJECT_URL",
-  SUPABASE_ANON_KEY: "DIN_SUPABASE_ANON_KEY"
+  SUPABASE_URL: "https://ogjiovwjzbbydadmoayf.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_T18atk0YKgQbAocgXSt_9w_ogBnQisL"
 };
 window.igelSupabase = null;
 if (window.supabase && window.IGELKOTT_CONFIG.SUPABASE_URL.startsWith("https://") &&
