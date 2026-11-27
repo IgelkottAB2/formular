@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Igelkotts Sångtävling 2027</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="public-bg">
+  <main class="public-shell">
+    <section class="glass-card entry-card">
+      <div class="brand-mark">IGELKOTTS</div>
+      <p class="eyebrow">SÅNGTÄVLING 2027</p>
+      <h1>Välkommen!</h1>
+      <p class="muted">Skriv in formulärets fyrsiffriga kod för att fortsätta.</p>
+      <form id="code-form">
+        <label for="access-code">Svars-kod</label>
+        <input id="access-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" autocomplete="one-time-code" required>
+        <button class="primary-button" type="submit">Fortsätt <span>→</span></button>
+      </form>
+      <p id="entry-message" class="message" aria-live="polite"></p>
+    </section>
+    <footer>Igelkott AB – vi finns här för dig!</footer>
+  </main>
+  <script src="js/config.js"></script><script src="js/public.js"></script>
+</body></html>

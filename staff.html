@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal – Igelkotts Sångtävling</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body class="staff-bg">
+  <main class="staff-shell">
+    <header class="topbar"><div><div class="brand-mark">IGELKOTTS</div><div class="eyebrow">SÅNGTÄVLING 2027 · PERSONAL</div></div><button id="logout-button" class="quiet-button hidden">Logga ut</button></header>
+    <section id="login-panel" class="glass-card login-card">
+      <h1>Personalinloggning</h1><p class="muted">Logga in med ditt personalkonto.</p>
+      <form id="login-form">
+        <label for="login-email">E-post</label><input id="login-email" type="email" required>
+        <label for="login-password">Lösenord</label><input id="login-password" type="password" required>
+        <button class="primary-button" type="submit">Logga in</button>
+      </form><p id="login-message" class="message" aria-live="polite"></p>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="section-heading"><div><p class="eyebrow">PERSONALENS VERKTYG</p><h1>Formulär</h1></div><button id="new-form" class="primary-button">＋ Skapa formulär</button></div>
+      <div class="toolbar"><input id="search-forms" type="search" placeholder="Sök formulärnamn…"><select id="sort-forms"><option value="newest">Senast skapade</option><option value="oldest">Äldst skapade</option><option value="most">Flest svar</option><option value="least">Minst svar</option><option value="az">Namn A–Ö</option><option value="za">Namn Ö–A</option></select><button id="trash-button" class="quiet-button">Papperskorg</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Formulärnamn</th><th>Status</th><th>Antal svar</th><th>Svars-kod</th><th></th></tr></thead><tbody id="forms-table"></tbody></table></div>
+      <p id="dashboard-message" class="message"></p>
+    </section>
+    <section id="editor" class="hidden">
+      <div class="section-heading"><div><p class="eyebrow">FORMULÄRBYGGARE</p><h1 id="editor-heading">Nytt formulär</h1></div><button id="back-dashboard" class="quiet-button">← Till formulärlistan</button></div>
+      <div class="editor-layout">
+        <div class="editor-main glass-card">
+          <label for="form-title">Formulärets namn</label><input id="form-title" placeholder="Exempel: Sångtävling 2027 – Anmälan">
+          <div class="subheading"><h2>Innehåll</h2><button id="add-question" class="primary-button small">＋ Lägg till fråga</button></div>
+          <div id="question-menu" class="question-menu hidden">
+            <button data-type="name">Ditt namn</button><button data-type="text">Text</button><button data-type="long_text">Lång text</button><button data-type="email">E-post</button><button data-type="phone">Telefonnummer</button><button data-type="date">Datum</button><button data-type="time">Tid</button><button data-type="number">Nummer</button><button data-type="checkbox">Kryssruta</button><button data-type="choice">Flerval</button><button data-type="dropdown">Rullista</button><button data-type="yesno">Ja/Nej</button><button data-type="file">Filuppladdning</button><button data-type="text_block">Textblock</button><button data-type="image">Bild</button>
+          </div>
+          <div id="blocks-list" class="blocks-list"></div>
+          <div class="subheading"><h2>Publicering</h2></div>
+          <div class="settings-grid">
+            <label>Öppnar <input id="opens-at" type="datetime-local"></label>
+            <label>Stänger <input id="closes-at" type="datetime-local"></label>
+            <label class="check-label"><input id="limit-enabled" type="checkbox"> Begränsa antal svar</label>
+            <label>Max antal svar <input id="max-responses" type="number" min="1" placeholder="Exempel: 50" disabled></label>
+          </div>
+          <p class="hint">Maxantalet låses när formuläret publiceras och kan därefter inte ändras.</p>
+          <div class="editor-actions"><button id="save-draft" class="quiet-button">Spara utkast</button><button id="preview-form" class="quiet-button">Förhandsgranska</button><button id="publish-form" class="primary-button">Publicera</button></div>
+          <p id="editor-message" class="message"></p>
+        </div>
+        <aside class="glass-card side-note"><h3>Så fungerar det</h3><p>Varje formulär får automatiskt en unik fyrsiffrig svars-kod. Koden är permanent och kan användas av hur många personer som helst.</p><p>Frågetypen <b>Ditt namn</b> är alltid obligatorisk och visas som namn i svarlistan.</p></aside>
+      </div>
+    </section>
+    <section id="responses-panel" class="hidden">
+      <div class="section-heading"><div><p class="eyebrow">INKOMNA SVAR</p><h1 id="responses-title">Svar</h1></div><div class="button-row"><button id="export-xlsx" class="quiet-button">Ladda ner XLSX</button><button id="back-from-responses" class="quiet-button">← Till formulärlistan</button></div></div>
+      <div class="responses-layout"><div class="glass-card response-list"><h3>Personer</h3><div id="respondent-list"></div></div><div class="glass-card response-detail"><div id="response-content"><p class="muted">Välj en person i listan.</p></div><div class="response-nav"><button id="previous-response" class="quiet-button">← Föregående</button><span id="response-position" class="muted"></span><button id="next-response" class="quiet-button">Nästa →</button></div></div></div>
+    </section>
+    <section id="trash-panel" class="hidden"><div class="section-heading"><div><p class="eyebrow">BORTTAGNA FORMULÄR</p><h1>Papperskorg</h1></div><button id="back-from-trash" class="quiet-button">← Till formulärlistan</button></div><div id="trash-list" class="trash-list"></div></section>
+  </main>
+  <script src="js/config.js"></script><script src="js/staff.js"></script>
+</body></html>
